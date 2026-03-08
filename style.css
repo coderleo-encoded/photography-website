@@ -1,0 +1,457 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* HEADER STYLES */
+header {
+    position: relative;                                                         /* for hero background overlay */
+    background-image: url('img/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 80vh;
+    display: flex;                                      
+    flex-direction: column;                             /* stacks .header-content and .header-row on top of each other */
+}
+
+header::before {
+    content: '';                                                                /* creates hero background overlay (psuedo-element) */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.header-row, .header-content {
+    position: relative;
+    z-index: 1;                                                                 /* content sits above hero background overlay */
+}
+
+header a {
+    text-decoration: none;
+    color: white;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;                                      /* sets nav items to flex in row */
+    gap: 24px;                                         
+}
+
+nav a {
+    position: relative;                 /* makes <a> tag the boundary for bar, as wide as the text 'Home', for instance */
+    padding-bottom: 6px;
+}
+
+nav a::after {              
+    content: '';                        /* ::after creates bar (psuedo-element), content: ' ' --> no text */
+    position: absolute;                 /* bar set to not exceed <a> tag text width */
+    bottom: 0;                          /* sticks bar to bottom of <a> tag text */
+    left: 0;                            /* no offset fron the left, bar starts from left */
+    width: 0;                           /* bar has no width, starts invisible for animation */
+    height: 2px;                        /* bar height upon animation */
+    background-color: white;          /* bar color upon animation */
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;                        /* targets pseudo-element bar, grows and stays within <a> tag text for 0.3s*/
+}
+
+.header-row {
+    display: flex;                                      /* flex <h2> tag and flexed nav elements in one row spanning the hero background */
+    justify-content: space-between;                     /* pushes <h2> to start, flexed nav elements to end, and spacing in between */
+    padding: 15px;
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;                                 /* flex individual content tags in a column or vertical stack */
+    justify-content: center;                                /* moves stacked elements to the center of the vertical y-axis */
+    align-items: center;                                    /* moves stacked elements to the end of the horizontal x-axis */
+    flex: 1;                                                /* centres within remaining header space below nav, not just its own height */
+    gap: 24px;
+    margin-right: 40px;                                     
+    color: white;
+}
+
+.header-content h1 {
+    font-size: 4rem;
+}
+
+.header-content p {
+    max-width: 400px;
+    font-size: 1.1rem;
+}
+
+.header-content .btn {
+    background-color: #ffffffda;
+    padding: 18px 60px;
+    border-radius: 50px;
+    margin-top: 24px;
+    font-size: 1.1rem;
+    color: black;
+}
+
+.header-content .btn:hover {
+    background-color: #ffffffb3;
+}
+
+
+/* SERVICE STYLES */
+.service-section {
+    padding: 80px 100px;
+}
+
+.service-row {
+    display: flex;
+    gap: 20px;
+}
+
+.service-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.service-text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 80px 80px 0;
+    font-size: 1.1em;
+}
+
+.service-text h1 {
+    font-size: 2.5rem;
+}
+
+.service-photo img {
+    width: 500px;
+    height: 500px;
+    object-fit: cover;
+}
+
+.service-row:first-child .service-photo img {
+    border-radius: 50%;
+    margin-top: -50px;
+}
+
+.service-row:nth-child(2) .service-photo img {
+    width: 700px;
+}
+
+/* ABOUT STYLES */
+.about-me {
+    padding: 60px;
+}
+
+.about-me-section {
+    display: flex;
+    justify-content: space-between;
+}
+
+.about-me-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 50%;
+    font-size: 1.1em;
+}
+
+.about-me-content h1 {
+    font-size: 3.5rem;
+}
+
+.about-me-content .btn {
+    align-self: flex-start;
+    text-decoration: none;
+    background-color: black;
+    border-radius: 50px;
+    color: white;
+    padding: 18px 60px;
+    margin-top: 45px;
+}
+
+.about-me img {
+    height: 600px;
+    width: 500px;
+    object-fit: cover;
+}
+
+.about-me-section img {
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.about-me aside img {
+    height: 400px;
+    width: 700px;
+    margin-top: -75px;
+}
+
+.more-services {
+    background-color: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    padding: 80px;
+}
+
+/* SERVICE STYLES */
+.more-services h1 {
+    text-align: center;
+    font-size: 2.5rem;
+}
+
+.services-offered {
+    display: flex;
+    gap: 20px;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding: 20px;
+    min-width: 0;       /* default/auto --> refuse to shrink below content size (200px), min-width: 0 allows as needed */
+    flex: 1;            /* cards take up the entire container */
+}
+
+.category-card-content {
+    text-align: center;
+}
+
+.category-card-content img {
+    height: 200px;
+    width: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto;         /* ensure images stay centered on smaller screens */
+    display: block;         /* margin auto only works on block elements, <img> is inline*/
+}
+
+.category-card .btn {
+    text-decoration: none;
+    background-color: black;
+    color: white;
+    border-radius: 50px;
+    padding: 10px 15px;  
+    margin-top: 50px;
+    align-self: center;
+}
+
+/* PORTFOLIO STYLES */
+.portfolio {
+    padding: 80px 80px 50px;
+}
+
+.portfolio-head {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    gap: 20px;
+}
+
+.portfolio-head h1:first-child {
+    font-size: 3rem;
+}
+
+.portfolio-photos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    padding: 60px 60px 0;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+/* REQUEST FORM STYLES */
+.request-form-section {
+    background-image: url('img/contact-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.request-form-content {
+    background-color: #dad8d7d5;
+    padding: 80px;
+    width: 80%;
+}
+
+.request-form-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.request-form-content input:not([type="checkbox"]), .request-form-content textarea {
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid black;
+    border-radius: 25px;
+}
+
+textarea.fixed-size {
+    resize: none;
+    min-height: 150px;
+}
+
+.request-form-content .btn {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.1em;
+    background-color: black;
+    color: white;
+    padding: 18px 30px;
+    border: none;
+    border-radius: 50px;
+    align-self: flex-start;
+    cursor: pointer;
+}
+
+.name-row {
+    display: flex;
+    gap: 10px;
+}
+
+.name-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-check {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+/* FOOTER STYLES */
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    padding: 60px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-location {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+
+    /* HEADER */
+    nav ul {
+        display: none;      /* hide nav on mobile */
+    }
+
+    .header-content h1 {
+        font-size: 2rem;
+    }
+
+    /* ABOUT */
+    .about-me-section {
+        flex-direction: column;
+    }
+
+    .about-me-content {
+        max-width: 100%;
+    }
+
+    .about-me img,
+    .about-me aside img {
+        width: 100%;
+        height: 300px;
+    }
+
+    /* SERVICE ROWS */
+    .service-row,
+    .service-row.reverse {
+        flex-direction: column;
+    }
+
+    .service-text {
+        padding: 20px;
+    }
+
+    .service-photo img,
+    .service-row:nth-child(2) .service-photo img {
+        width: 100%;
+        height: 300px;
+    }
+
+    /* MORE SERVICES */
+    .services-offered {
+        flex-direction: column;
+    }
+
+    .service-section {
+        padding: 40px 20px;
+    }
+
+    .more-services {
+        padding: 40px 20px;
+    }
+
+    /* PORTFOLIO */
+    .portfolio-photos {
+        grid-template-columns: repeat(2, 1fr);  /* 2 columns on mobile */
+        padding: 20px 0;
+    }
+
+    .photo-grid img {
+        height: 200px;
+    }
+
+    /* FORM */
+    .request-form-content {
+        width: 100%;
+        padding: 40px 20px;
+    }
+
+    .name-row {
+        flex-direction: column;
+    }
+
+    /* FOOTER */
+    .footer-content {
+        flex-direction: column;
+        gap: 40px;
+        padding: 40px 20px;
+    }
+}
